@@ -1,41 +1,520 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fresh Growth Hub 🚀</title>
-  <link rel="stylesheet" href="src/styles.css">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fresh Growth Hub — Free Creator Growth Guide</title>
+<meta name="description" content="Naye Instagram aur YouTube creators ke liye free growth playbook, AI tools aur Claude Code free tokens guide." />
+<style>
+  :root{
+    --bg:#07070c;
+    --panel:#0f0f16;
+    --panel-2:#14141d;
+    --line:rgba(255,255,255,.08);
+    --text:#f4f4f7;
+    --muted:#a2a2b4;
+    --violet:#8b5cf6;
+    --cyan:#22d3ee;
+    --green:#34d399;
+    --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(600px 300px at 15% -5%, rgba(139,92,246,.18), transparent 60%),
+      radial-gradient(500px 300px at 90% 0%, rgba(34,211,238,.12), transparent 60%);
+    background-repeat:no-repeat;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1120px,92%);margin:0 auto}
+
+  /* NAV */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(7,7,12,.72);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em}
+  .logo-mark{
+    width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--violet),var(--cyan));font-size:18px;
+  }
+  .nav-links{display:flex;align-items:center;gap:26px;font-size:14px;color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{
+    font-size:13px;font-weight:700;padding:9px 16px;border-radius:999px;
+    background:#fff;color:#08080d;
+  }
+  .menu-btn{display:none;background:none;border:0;color:var(--text);font-size:26px;cursor:pointer}
+
+  /* HERO */
+  .hero{padding:90px 0 70px;text-align:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:7px 14px;border:1px solid var(--line);border-radius:999px;
+    background:rgba(255,255,255,.03);color:var(--muted);
+    font-size:13px;margin-bottom:24px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+  h1{
+    font-size:clamp(38px,6vw,68px);
+    line-height:1.05;
+    letter-spacing:-.04em;
+    font-weight:850;
+    margin-bottom:20px;
+  }
+  .grad{
+    background:linear-gradient(90deg,#fff 10%,var(--violet) 55%,var(--cyan) 95%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{
+    max-width:680px;margin:0 auto 32px;color:var(--muted);font-size:17px;
+  }
+  .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 22px;border-radius:12px;font-weight:700;font-size:14px;
+    transition:transform .2s ease,opacity .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{
+    background:linear-gradient(135deg,var(--violet),#6d28d9);
+    color:#fff;box-shadow:0 10px 30px rgba(139,92,246,.25);
+  }
+  .btn-ghost{background:var(--panel-2);border:1px solid var(--line);color:var(--text)}
+
+  /* STATS */
+  .stats{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+    margin:54px auto 0;max-width:780px;
+  }
+  .stat{
+    background:var(--panel);border:1px solid var(--line);
+    border-radius:var(--radius);padding:20px 16px;
+  }
+  .stat b{display:block;font-size:24px;letter-spacing:-.02em}
+  .stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+  /* SECTION */
+  section{padding:72px 0}
+  .section-head{max-width:720px;margin-bottom:36px}
+  .kicker{
+    font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--cyan);margin-bottom:12px;
+  }
+  h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.03em;line-height:1.15;margin-bottom:14px}
+  .section-head p{color:var(--muted);font-size:16px}
+
+  /* CARDS */
+  .grid{display:grid;gap:16px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .card{
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;transition:border-color .2s ease,transform .2s ease;
+  }
+  .card:hover{border-color:rgba(139,92,246,.45);transform:translateY(-3px)}
+  .card-icon{font-size:24px;margin-bottom:14px}
+  .card h3{font-size:18px;margin-bottom:8px;letter-spacing:-.01em}
+  .card p{color:var(--muted);font-size:14px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+  .tag{
+    font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;
+    background:rgba(139,92,246,.12);color:#c4b5fd;border:1px solid rgba(139,92,246,.2);
+  }
+  .tag.green{background:rgba(52,211,153,.1);color:#6ee7b7;border-color:rgba(52,211,153,.2)}
+
+  /* LISTS */
+  .checklist{list-style:none;display:grid;gap:12px}
+  .checklist li{
+    display:flex;gap:10px;align-items:flex-start;
+    color:var(--muted);font-size:14px;
+  }
+  .checklist li::before{
+    content:"✓";color:var(--green);font-weight:900;flex:0 0 auto;
+  }
+
+  /* CLAUDE */
+  .claude-box{
+    background:linear-gradient(135deg,rgba(139,92,246,.14),rgba(34,211,238,.06));
+    border:1px solid rgba(139,92,246,.25);border-radius:24px;padding:32px;
+  }
+  .steps{counter-reset:step;list-style:none;display:grid;gap:16px;margin-top:20px}
+  .steps li{
+    counter-increment:step;display:flex;gap:14px;align-items:flex-start;
+    color:var(--muted);font-size:14px;
+  }
+  .steps li::before{
+    content:counter(step);
+    flex:0 0 28px;height:28px;border-radius:50%;
+    display:grid;place-items:center;
+    background:rgba(139,92,246,.18);border:1px solid rgba(139,92,246,.35);
+    color:#ddd6fe;font-size:12px;font-weight:800;
+  }
+  .code{
+    margin-top:18px;background:#05050a;border:1px solid var(--line);
+    border-radius:12px;padding:16px;overflow:auto;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:12.5px;color:#a5f3fc;line-height:1.7;
+  }
+  .warn{
+    margin-top:18px;padding:14px 16px;border-radius:12px;
+    background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.22);
+    color:#fcd34d;font-size:13px;
+  }
+
+  /* CTA */
+  .cta{
+    text-align:center;padding:56px 24px;border-radius:24px;
+    background:linear-gradient(135deg,rgba(139,92,246,.18),rgba(34,211,238,.08));
+    border:1px solid var(--line);
+  }
+  .cta h2{margin-bottom:12px}
+  .cta p{color:var(--muted);max-width:560px;margin:0 auto 24px}
+
+  footer{
+    border-top:1px solid var(--line);padding:30px 0;color:var(--muted);
+    font-size:13px;text-align:center;
+  }
+
+  @media (max-width:860px){
+    .nav-links{
+      position:absolute;top:68px;left:0;right:0;
+      flex-direction:column;align-items:flex-start;gap:0;
+      background:#0b0b12;border-bottom:1px solid var(--line);
+      display:none;padding:12px 0;
+    }
+    .nav-links.open{display:flex}
+    .nav-links a{width:100%;padding:12px 5%}
+    .nav-cta{margin:8px 5% 12px}
+    .menu-btn{display:block}
+    .grid-3,.grid-2{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr;max-width:420px}
+    .hero{padding:64px 0 44px}
+    section{padding:52px 0}
+    .claude-box{padding:22px}
+  }
+</style>
 </head>
 <body>
-  <header>
-    <h1>Fresh Growth Hub 🚀</h1>
-    <p>Naye Instagram &amp; YouTube Creators ke liye Free AI Growth Guide</p>
-  </header>
 
-  <main>
-    <section>
-      <h2>Instagram Growth</h2>
-      <p>Reels, hooks, SEO, hashtags, DM automation tips.</p>
-    </section>
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-mark">🚀</span>
+      Fresh Growth Hub
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#instagram">Instagram</a>
+      <a href="#youtube">YouTube</a>
+      <a href="#ai-tools">AI Tools</a>
+      <a href="#claude-code">Claude Code</a>
+      <a href="#start" class="nav-cta">Start Free</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+  </div>
+</nav>
 
-    <section>
-      <h2>YouTube Growth</h2>
-      <p>Shorts, long‑form videos, thumbnails, keyword research.</p>
-    </section>
+<header class="hero">
+  <div class="wrap">
+    <div class="badge"><span class="dot"></span> 100% free resources · No subscription</div>
+    <h1>Naye creators ke liye<br /><span class="grad">fresh growth playbook.</span></h1>
+    <p>
+      Instagram aur YouTube par zero se growth karo — free AI tools, content templates,
+      aur Claude Code ke free tokens ki honest guide. Sab kuch bina paise kharch kiye.
+    </p>
+    <div class="hero-actions">
+      <a href="#instagram" class="btn btn-primary">Growth shuru karo →</a>
+      <a href="#claude-code" class="btn btn-ghost">Free Claude Code guide</a>
+    </div>
 
-    <section>
-      <h2>Free AI Tools</h2>
-      <p>ChatGPT, Claude, Gemini, Canva, CapCut, ZSky, Creator AI Starter…</p>
-    </section>
+    <div class="stats">
+      <div class="stat"><b>₹0</b><span>Total budget</span></div>
+      <div class="stat"><b>10+</b><span>Free AI tools</span></div>
+      <div class="stat"><b>2</b><span>Platforms covered</span></div>
+    </div>
+  </div>
+</header>
 
-    <section>
-      <h2>Claude Code Free Tokens</h2>
-      <p>Claude Code ko free tokens se kaise use karein? Guides &amp; repo links.</p>
-    </section>
-  </main>
+<main>
+  <!-- INSTAGRAM -->
+  <section id="instagram">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Platform 01</div>
+        <h2>Instagram Growth</h2>
+        <p>Reels, hooks, captions aur DM automation — sab kuch simple steps me.</p>
+      </div>
 
-  <footer>
-    <p>Made with ❤️ | 100% free tools</p>
-  </footer>
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="card-icon">🎣</div>
+          <h3>Hook First 3 Seconds</h3>
+          <p>Pehle 3 second me attention pakdo. Question, bold claim ya visual surprise use karo.</p>
+          <div class="tags"><span class="tag">Reels</span><span class="tag">Retention</span></div>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🗓️</div>
+          <h3>3 Reels / Week</h3>
+          <p>Consistency > perfection. Hafte me 3 Reels + 2 carousel posts se start karo.</p>
+          <div class="tags"><span class="tag">Consistency</span></div>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">💬</div>
+          <h3>DM Automation</h3>
+          <p>Comment keyword par auto-DM bhejo. Claude se common replies ka draft banao.</p>
+          <div class="tags"><span class="tag green">Free tool</span></div>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">#️⃣</div>
+          <h3>Hashtag Strategy</h3>
+          <p>5 broad + 10 niche + 5 local hashtags. Har post par same set repeat mat karo.</p>
+          <div class="tags"><span class="tag">SEO</span></div>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">✍️</div>
+          <h3>Caption Formula</h3>
+          <p>Hook → Value → Story → CTA. Pehli line me hi curiosity create karo.</p>
+          <div class="tags"><span class="tag">Copywriting</span></div>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📊</div>
+          <h3>Weekly Audit</h3>
+          <p>Har hafte top 3 aur bottom 3 posts check karo. Jo chala, usko dobara banao.</p>
+          <div class="tags"><span class="tag">Analytics</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- YOUTUBE -->
+  <section id="youtube">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Platform 02</div>
+        <h2>YouTube Growth</h2>
+        <p>Shorts se reach, long-form se trust, thumbnails se clicks.</p>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3>Shorts Machine</h3>
+          <ul class="checklist">
+            <li>1 long video se 3 Shorts nikalo.</li>
+            <li>First 2 seconds me result dikhao.</li>
+            <li>Text overlay + trending audio use karo.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🖼️</div>
+          <h3>Thumbnail System</h3>
+          <ul class="checklist">
+            <li>Bold 3-4 word text.</li>
+            <li>Face + high contrast background.</li>
+            <li>Har video ke 2 thumbnail variants test karo.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🔍</div>
+          <h3>Keyword Research</h3>
+          <ul class="checklist">
+            <li>Google Trends se demand check karo.</li>
+            <li>YouTube search suggestions use karo.</li>
+            <li>Low competition + high intent keywords pakdo.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎬</div>
+          <h3>Script & Subtitles</h3>
+          <ul class="checklist">
+            <li>Claude / ChatGPT se script draft karo.</li>
+            <li>Hook, value, payoff structure follow karo.</li>
+            <li>Subtitles add karke retention badhao.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI TOOLS -->
+  <section id="ai-tools">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Toolkit</div>
+        <h2>Free AI Tools for Creators</h2>
+        <p>Ye 9 tools free tier me hi kaafi kaam kar dete hain — bina credit card ke.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <a class="card" href="https://chat.openai.com" target="_blank" rel="noopener">
+          <div class="card-icon">🤖</div>
+          <h3>ChatGPT</h3>
+          <p>Captions, scripts, video ideas aur research ke liye.</p>
+          <div class="tags"><span class="tag green">Free tier</span></div>
+        </a>
+
+        <a class="card" href="https://claude.ai" target="_blank" rel="noopener">
+          <div class="card-icon">🧠</div>
+          <h3>Claude</h3>
+          <p>Long-form writing, hooks, content audit aur planning.</p>
+          <div class="tags"><span class="tag green">Free plan</span></div>
+        </a>
+
+        <a class="card" href="https://gemini.google.com" target="_blank" rel="noopener">
+          <div class="card-icon">✨</div>
+          <h3>Gemini</h3>
+          <p>Research, brainstorming aur image generation.</p>
+          <div class="tags"><span class="tag green">Free tier</span></div>
+        </a>
+
+        <a class="card" href="https://canva.com" target="_blank" rel="noopener">
+          <div class="card-icon">🎨</div>
+          <h3>Canva</h3>
+          <p>Thumbnails, carousels, Reels covers aur brand assets.</p>
+          <div class="tags"><span class="tag green">Free plan</span></div>
+        </a>
+
+        <a class="card" href="https://capcut.com" target="_blank" rel="noopener">
+          <div class="card-icon">✂️</div>
+          <h3>CapCut</h3>
+          <p>Shorts editing, captions aur music sync.</p>
+          <div class="tags"><span class="tag green">Free</span></div>
+        </a>
+
+        <a class="card" href="https://trends.google.com" target="_blank" rel="noopener">
+          <div class="card-icon">📈</div>
+          <h3>Google Trends</h3>
+          <p>Niche demand aur trending topics check karo.</p>
+          <div class="tags"><span class="tag green">Free</span></div>
+        </a>
+
+        <a class="card" href="https://perplexity.ai" target="_blank" rel="noopener">
+          <div class="card-icon">🔎</div>
+          <h3>Perplexity</h3>
+          <p>Fast research with sources — fact checking ke liye.</p>
+          <div class="tags"><span class="tag green">Free tier</span></div>
+        </a>
+
+        <a class="card" href="https://zsky.ai" target="_blank" rel="noopener">
+          <div class="card-icon">🎥</div>
+          <h3>ZSky</h3>
+          <p>Free HD B-roll, intros aur Shorts footage.</p>
+          <div class="tags"><span class="tag green">Free</span></div>
+        </a>
+
+        <a class="card" href="https://trycreatorai.com" target="_blank" rel="noopener">
+          <div class="card-icon">📝</div>
+          <h3>Creator AI Starter</h3>
+          <p>YouTube scripts, subtitles aur video ideas.</p>
+          <div class="tags"><span class="tag green">Free tier</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLAUDE CODE -->
+  <section id="claude-code">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Bonus Guide</div>
+        <h2>Claude Code Free Tokens</h2>
+        <p>Claude Code ko bina paid subscription ke try karne ka honest tareeka.</p>
+      </div>
+
+      <div class="claude-box">
+        <div class="grid grid-2">
+          <div>
+            <h3 style="margin-bottom:8px;">Setup Steps</h3>
+            <ol class="steps">
+              <li>Claude ka free account banao — email se, credit card nahi chahiye.</li>
+              <li>GitHub par <b>alishahryar1/free-claude-code</b> repo open karo.</li>
+              <li>Repo ke README ke instructions follow karo aur required API key set karo.</li>
+              <li>Terminal / VS Code me Claude Code start karo.</li>
+            </ol>
+            <div class="code">
+git clone https://github.com/alishahryar1/free-claude-code.git
+cd free-claude-code
+# README ke steps follow karo
+            </div>
+            <div class="warn">
+              ⚠️ Ye unofficial projects hain. Apni API keys kabhi share mat karo.
+              Terms of Service check karo aur reliability ki guarantee mat lo.
+            </div>
+          </div>
+
+          <div>
+            <h3 style="margin-bottom:8px;">Token Budget Tips</h3>
+            <ul class="checklist">
+              <li>Chhote prompts likho — context kam rakho.</li>
+              <li>Ek hi task ke liye naya session start karo.</li>
+              <li>Output ko short rakho: “2 lines me answer do”.</li>
+              <li>Repeat tasks ke liye templates banao.</li>
+              <li>Free tier khatam ho to provider switch karo.</li>
+            </ul>
+            <div style="margin-top:20px;">
+              <a class="btn btn-primary" href="https://github.com/alishahryar1/free-claude-code" target="_blank" rel="noopener">
+                GitHub repo kholo →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="start">
+    <div class="wrap">
+      <div class="cta">
+        <h2>Kal se content start karo 🚀</h2>
+        <p>
+          Ek Reel, ek Short, ek AI tool — bas itna kaafi hai shuruaat ke liye.
+          Perfect hone ka wait mat karo.
+        </p>
+        <a class="btn btn-primary" href="#instagram">Pehla step lo →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    © <span id="year"></span> Fresh Growth Hub · Made with free tools · No paid subscriptions
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+
+  menuBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
 </body>
 </html>
