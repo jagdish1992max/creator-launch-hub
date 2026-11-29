@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Claude Code Free Tokens</h1>
+    <p>How to run Claude Code locally for free – no credit card needed.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Claude Free Plan</h2>
+      <p>Includes Sonnet 4.5, web search, file uploads, Projects.</p>
+    </section>
+
+    <section>
+      <h2>free-claude-code GitHub Repo</h2>
+      <p>Repo: https://github.com/alishahryar1/free-claude-code</p>
+      <p>Provides ~1.3 B+ free tokens across Claude/GPT/Codex etc.</p>
+    </section>
+
+    <section>
+      <h2>Local Setup Steps</h2>
+      <ol>
+        <li>Install Node.js ≥18.</li>
+        <li>Install VSCode (or any IDE) from <a href="https://vscode.dev">VSCode</a>.</li>
+        <li>Run:<br>`npx create-vscode-claude-code` (follow prompts).</li>
+        <li>Copy generated config into `~/.config/vscode/cli/config.json`.</li>
+        <li>Get a free API key from OpenAI → paste into `config.json` under `apiKey`.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Token Budget Control</h2>
+      <p>Use <code>claude-cli --tokens-limit 500000</code> to limit usage.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Stay free! No subscription required.</p>
+  </footer>
+</body>
+</html>
